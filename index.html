@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Centro Médico Alianza Holística | Dra. Claudia Benito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           VARIABLES DE COLOR Y ESTILOS BASE
+           ========================================== */
+        :root {
+            /* Paleta Verde Bienestar */
+            --primary: #2A9D8F;
+            --primary-dark: #264653;
+            --accent: #E9C46A;
+            --bg-light: #F8F9FA;
+            
+            /* Paleta Neutros Cálidos */
+            --bg-warm: #FAF6F0;
+            --text-dark: #4A5568;
+            --secondary: #8B9BB4;
+            --coral: #E07A5F;
+            
+            --white: #FFFFFF;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-sm: 0 4px 6px rgba(74, 85, 104, 0.05);
+            --shadow-md: 0 10px 25px rgba(38, 70, 83, 0.08);
+            --shadow-lg: 0 20px 40px rgba(38, 70, 83, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 0;
+        }
+
+        /* Componente Botón */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.9rem 2.2rem;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(42, 157, 143, 0.25);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.25);
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        /* ==========================================
+           HEADER & NAVEGACIÓN
+           ========================================== */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 5%;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        /* Integración del Logo Real */
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            line-height: 1.1;
+        }
+        
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--primary);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* ==========================================
+           SECCIÓN INICIO (HERO)
+           ========================================== */
+        #inicio {
+            background: linear-gradient(135deg, rgba(250,246,240,0.95) 50%, rgba(42,157,143,0.06) 100%);
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--accent);
+            color: var(--primary-dark);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-content h2 {
+            font-size: 3.2rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        /* Tarjeta Real de la Doctora */
+        .doctor-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            border-bottom: 6px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Contenedor Circular Perfecto para la Fotografía */
+        .doctor-img-wrapper {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--bg-warm);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        /* Ajuste óptico de encuadre para la foto adjunta */
+        .doctor-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            transform: scale(1.02);
+        }
+
+        .doctor-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .doctor-card .subtitle {
+            color: var(--coral);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+        }
+
+        .tag-container {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: center;
+            margin-top: 1.2rem;
+        }
+
+        .tag {
+            background: var(--bg-light);
+            color: var(--primary-dark);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* ==========================================
+           SECCIÓN SERVICIOS
+           ========================================== */
+        #servicios {
+            background-color: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.6rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background-color: var(--bg-light);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.01);
+            position: relative;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 10%; width: 80%; height: 4px;
+            background-color: transparent;
+            border-radius: 10px 10px 0 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background-color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-card:hover::after {
+            background-color: var(--primary);
+        }
+
+        .service-icon {
+            width: 65px;
+            height: 65px;
+            background-color: var(--white);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.8rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background-color: var(--primary);
+        }
+
+        .service-icon i {
+            font-size: 1.6rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon i {
+            color: var(--white);
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Banner Destacado del Ciclo Vital */
+        .lifecycle-banner {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            padding: 3.5rem;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .lifecycle-banner h3 {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .lifecycle-banner p {
+            color: rgba(255,255,255,0.9);
+            max-width: 650px;
+            font-size: 1.05rem;
+        }
+
+        .lifecycle-icons {
+            font-size: 2.8rem;
+            display: flex;
+            gap: 1.8rem;
+            color: var(--accent);
+        }
+
+        /* ==========================================
+           SECCIÓN TESTIMONIOS
+           ========================================== */
+        #testimonios {
+            background-color: var(--bg-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .testimonial-card::before {
+            content: '“';
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            font-size: 6rem;
+            color: rgba(42, 157, 143, 0.08);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1.8rem;
+            font-size: 1.05rem;
+        }
+
+        .patient-meta h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .patient-meta small {
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* ==========================================
+           SECCIÓN CONTACTO & FACHADA REAL
+           ========================================== */
+        #contacto {
+            background-color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-text {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-block {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-icon-wrapper {
+            width: 54px;
+            height: 54px;
+            background-color: var(--bg-warm);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--primary);
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .info-block h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-block p {
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        /* Tarjeta de Infraestructura Real - Integrando frontis centro medico.jpeg */
+        .clinic-showcase {
+            background-color: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: var(--transition);
+        }
+
+        .clinic-showcase:hover {
+            transform: scale(1.01);
+        }
+
+        .clinic-img-box {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .clinic-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .clinic-caption {
+            padding: 2.2rem 2rem;
+            background: var(--bg-warm);
+            text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .clinic-caption h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .clinic-caption p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 4.5rem 0 2rem;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .footer-logo-img {
+            width: 55px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+        }
+
+        .footer-brand h3 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .footer-brand p {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ==========================================
+           RESPONSIVE (ADAPTABILIDAD PANEL)
+           ========================================== */
+        @media (max-width: 968px) {
+            .hero-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 4.5rem;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero-badge {
+                justify-content: center;
+            }
+
+            .lifecycle-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 2.5rem;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 2.5rem;
+                text-align: center;
+            }
+
+            .footer-brand {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .nav-menu {
+                display: none; /* Simplificado para navegación limpia móvil */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <img src="logo centro medico.jpeg" alt="Logo Alianza Holística" class="logo-img">
+                <div class="logo-text">
+                    <h1>Alianza Holística</h1>
+                    <span>Medicina General</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="inicio">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fa-solid fa-location-dot"></i> NUEVA CONSULTA EN PUCHUNCAVÍ</span>
+                <h2>Atención Médica Cálida, Humana y Profesional</h2>
+                <p>Nos complace darles la bienvenida a nuestro nuevo espacio de salud integral multidisciplinario, diseñado especialmente para brindar confort, tranquilidad y soluciones reales para ti y toda tu familia.</p>
+                <a href="#contacto" class="btn"><i class="fa-solid fa-calendar-check"></i> Reservar Atención</a>
+            </div>
+            
+            <div class="doctor-card">
+                <div class="doctor-img-wrapper">
+                    <img src="foto doctora claudia benito.jpeg" alt="Dra. Claudia Benito - Medicina General">
+                </div>
+                <h3>Dra. Claudia Benito</h3>
+                <p class="subtitle">Medicina General</p>
+                <p style="font-size: 0.95rem; font-style: italic; color: var(--text-dark);">"Cada día creciendo más para entregarles una salud con enfoque integral y preventivo."</p>
+                
+                <div class="tag-container">
+                    <span class="tag"><i class="fa-solid fa-heart" style="color: var(--coral);"></i> Empatía</span>
+                    <span class="tag"><i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> Compromiso</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nuestro Equipo Multidisciplinario</h2>
+                <p>Ampliamos nuestras especialidades médicas y terapéuticas para cubrir todas las dimensiones del bienestar físico, mental y del neurodesarrollo.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-child"></i></div>
+                    <h3>Psicología Infantil</h3>
+                    <p>Acompañamiento y terapia especializada para las etapas tempranas del desarrollo emocional y conductual de los más pequeños.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+                    <h3>Terapeuta Ocupacional</h3>
+                    <p>Potenciamos las habilidades cotidianas, integración sensorial y la autonomía a través de intervenciones terapéuticas personalizadas.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                    <h3>Nutricionista</h3>
+                    <p>Educación alimentaria, control metabólico y planes nutricionales enfocados enteramente en la prevención y salud consciente.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-yin-yang"></i></div>
+                    <h3>Psicología Transpersonal</h3>
+                    <p>Un enfoque profundo que integra los aspectos psicológicos tradicionales con la experiencia espiritual y el autodescubrimiento.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3>Psicóloga PNL</h3>
+                    <p>Programación Neurolingüística dirigida a desactivar patrones limitantes y potenciar de forma efectiva tus recursos internos.</p>
+                </div>
+
+                <div class="lifecycle-banner">
+                    <div>
+                        <h3>Atención en todo el Ciclo Vital</h3>
+                        <p>Además de nuestro abanico multidisciplinario, mantenemos las consultas médicas tradicionales para todas las etapas del ciclo vital: desde bebés pequeños hasta adultos mayores.</p>
+                    </div>
+                    <div class="lifecycle-icons">
+                        <i class="fa-solid fa-baby" title="Pediatría / Lactantes"></i>
+                        <i class="fa-solid fa-user" title="Adultos"></i>
+                        <i class="fa-solid fa-user-cane" title="Geriatría / Adulto Mayor"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonios">
+        <div class="container">
+            <div class="section-header">
+                <h2>La Opinión de la Comunidad</h2>
+                <p>Nuestra mayor satisfacción es el bienestar y el testimonio de las personas que confían en nuestro profesionalismo día a día.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"La Dra. Claudia es sumamente dedicada. Se toma el tiempo de escuchar y el enfoque holístico realmente hace la diferencia en comparación a la medicina tradicional fría."</p>
+                    <div class="patient-meta">
+                        <h4>María Loreto S.</h4>
+                        <small>Paciente de Puchuncaví</small>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Excelente la nueva infraestructura. La atención del equipo multidisciplinario (llevé a mi hijo a psicología infantil) fue impecable, asertiva y muy acogedora."</p>
+                    <div class="patient-meta">
+                        <h4>Carlos Espinoza</h4>
+                        <small>Padre de Paciente</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="container contact-grid">
+            <div class="contact-info">
+                <h3>Reserva de Horas y Canales Oficiales</h3>
+                <p class="contact-text">Puedes agendar tu atención médica o de especialistas a través de nuestros números habituales de mensajería, soporte y llamadas:</p>
+                
+                <div class="info-block">
+                    <div class="info-icon-wrapper"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <h4>Llamadas y WhatsApp Primario</h4>
+                        <p>+56 9 3403 0020</p>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <div class="info-icon-wrapper"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div>
+                        <h4>WhatsApp de Respaldo</h4>
+                        <p>+56 9 8891 6507</p>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <div class="info-icon-wrapper"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <div>
+                        <h4>Ubicación Clave</h4>
+                        <p>Frente al CESFAM NUEVO de Puchuncaví, Región de Valparaíso, Chile.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2.5rem;">
+                    <a href="https://wa.me/56934030020" class="btn btn-whatsapp" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> Agendar por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="clinic-showcase">
+                <div class="clinic-img-box">
+                    <img src="frontis centro medico.jpeg" alt="Frontis y Fachada del Centro Médico Alianza Holística">
+                </div>
+                <div class="clinic-caption">
+                    <h4>Nuestra Nueva Casa Clínica</h4>
+                    <p>Hermosa estructura de madera nativa con rampa integrada de acceso universal para tu absoluta comodidad, resguardo y la de nuestros adultos mayores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="padding: 0;">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="logo centro medico.jpeg" alt="Alianza Holística Footer" class="footer-logo-img">
+                    <div style="text-align: left;">
+                        <h3>Centro Médico Alianza Holística</h3>
+                        <p>Comprometidos Contigo y Tu Salud</p>
+                    </div>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <p class="copyright-text">&copy; 2026 Centro Médico Dra. Claudia Benito. Puchuncaví, Chile. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
